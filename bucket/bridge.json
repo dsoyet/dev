@@ -1,0 +1,13 @@
+{
+    "version": "0.1.0",
+    "description": "Trading bridge for vn.py",
+    "homepage": "https://github.com/dsoyet/bridge",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/dsoyet/bridge/releases/download/v0.1.0/bridge-0.1.0-windows-x86_64.zip",
+            "hash": "07c5f798b2d9e7d5d96c3f56c9e416911d31f9cb4c3c291c85e1abc5f0d68f6a"
+        }
+    },
+    "extract_dir": "bridge-0.1.0-windows-x86_64",
+    "bin": "bridge.cmd"
+}
