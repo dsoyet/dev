@@ -2,6 +2,8 @@
     "version": "0.1.0",
     "description": "Trading bridge for vn.py",
     "homepage": "https://github.com/dsoyet/bridge",
+    "license": "LicenseRef-MITNC-1.0",
+    "depends": "shawl",
     "architecture": {
         "64bit": {
             "url": "https://github.com/dsoyet/bridge/releases/download/v0.1.0/bridge-0.1.0-windows-x86_64.zip",
@@ -9,5 +11,35 @@
         }
     },
     "extract_dir": "bridge-0.1.0-windows-x86_64",
-    "bin": "bridge.cmd"
+    "bin": "bridge.cmd",
+    "post_install": [
+        "if (!$global) { return }",
+        "$shawl = \"$(currentdir shawl $global)\\shawl.exe\"",
+        "if (!(Test-Path -LiteralPath $shawl)) { throw 'Install Shawl globally with scoop install -g shawl.' }",
+        "$config = 'C:\\ProgramData\\Bridge\\config.toml'",
+        "$image = '\"{0}\" run --name Bridge --stop-timeout 30000 -- \"{1}\\python\\python.exe\" -B -m bridge.cli --config \"{2}\" serve' -f $shawl, $dir, $config",
+        "$service = Get-CimInstance Win32_Service -Filter \"Name='Bridge'\" -ErrorAction Stop",
+        "if (!$service) {",
+        "    New-Service -Name Bridge -BinaryPathName $image -StartupType Manual -ErrorAction Stop | Out-Null",
+        "    Write-Host \"Create or edit $config using $dir\\config.example.toml, then run Start-Service Bridge.\"",
+        "    return",
+        "}",
+        "if ($service.PathName -ne $image) {",
+        "    $result = Invoke-CimMethod -InputObject $service -MethodName Change -Arguments @{ PathName = $image } -ErrorAction Stop",
+        "    if ($result.ReturnValue) { throw \"Failed to update Bridge service path ($($result.ReturnValue)).\" }",
+        "}",
+        "if ($cmd -eq 'update' -and $script:bridgeWasRunning) { Start-Service Bridge -ErrorAction Stop }"
+    ],
+    "pre_uninstall": [
+        "if (!$global) { return }",
+        "$service = Get-Service Bridge -ErrorAction SilentlyContinue",
+        "$script:bridgeWasRunning = $service.Status -eq 'Running'",
+        "if ($service -and $service.Status -ne 'Stopped') { Stop-Service Bridge -ErrorAction Stop }"
+    ],
+    "post_uninstall": [
+        "if ($global -and $cmd -eq 'uninstall' -and (Get-Service Bridge -ErrorAction SilentlyContinue)) {",
+        "    sc.exe delete Bridge",
+        "    if ($LASTEXITCODE) { throw \"Failed to delete Bridge service ($LASTEXITCODE).\" }",
+        "}"
+    ]
 }
