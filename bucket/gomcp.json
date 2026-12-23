@@ -9,6 +9,7 @@
             "hash": "0fbb0542399aa4a57dcb70ed8e83e6381c9f92c76ea46a7ac19ba839a31492ed"
         }
     },
+    "bin": "gomcp.exe",
     "shortcuts": [
         [
             "gomcp.exe",
