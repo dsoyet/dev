@@ -1,16 +1,16 @@
 {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Trading bridge for vn.py",
     "homepage": "https://github.com/dsoyet/bridge",
     "license": "LicenseRef-MITNC-1.0",
     "depends": "shawl",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dsoyet/bridge/releases/download/v0.1.0/bridge-0.1.0-windows-x86_64.zip",
-            "hash": "07c5f798b2d9e7d5d96c3f56c9e416911d31f9cb4c3c291c85e1abc5f0d68f6a"
+            "url": "https://github.com/dsoyet/bridge/releases/download/v0.2.0/bridge-0.2.0-windows-x86_64.zip",
+            "hash": "31008590627e3311eca3b0bff9e72795f7521e42ee3a301817bbe64426cc9792"
         }
     },
-    "extract_dir": "bridge-0.1.0-windows-x86_64",
+    "extract_dir": "bridge-0.2.0-windows-x86_64",
     "bin": "bridge.cmd",
     "post_install": [
         "if (!$global) { return }",
