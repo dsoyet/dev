@@ -15,5 +15,15 @@
             "gomcp.exe",
             "gomcp"
         ]
+    ],
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall') {",
+        "    $runKey = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
+        "    $value = Get-ItemPropertyValue -LiteralPath $runKey -Name 'gomcp' -ErrorAction SilentlyContinue",
+        "    $installed = Join-Path $dir 'gomcp.exe'",
+        "    $current = Join-Path (Split-Path -Parent $dir) 'current\\gomcp.exe'",
+        "    $owned = @(('\"{0}\" --startup' -f $installed), ('\"{0}\" --startup' -f $current))",
+        "    if ($value -and $owned -contains $value) { Remove-ItemProperty -LiteralPath $runKey -Name 'gomcp' -ErrorAction Stop }",
+        "}"
     ]
 }
