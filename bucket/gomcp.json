@@ -1,12 +1,12 @@
 {
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Native Windows desktop client for OpenAI Tunnel and MCP servers",
     "homepage": "https://github.com/dsoyet/gomcp",
     "license": "LicenseRef-MITNC-1.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dsoyet/gomcp/releases/download/v0.1.1/gomcp-0.1.1-windows-amd64.zip",
-            "hash": "329adfa549749fdf0ace13a791527b99601e510cb1887b06f9a077992439b1c8"
+            "url": "https://github.com/dsoyet/gomcp/releases/download/v0.1.2/gomcp-0.1.2-windows-amd64.zip",
+            "hash": "cffb5ac6dfa1774ad3c10f4a7438b7d7edbb26e1d45e82a2f73fa4d19ee7b332"
         }
     },
     "bin": "gomcp.exe",
