@@ -1,0 +1,30 @@
+{
+    "version": "0.1.0",
+    "description": "Native Windows desktop client for OpenAI Tunnel and MCP servers",
+    "homepage": "https://github.com/dsoyet/mcplink",
+    "license": "LicenseRef-MITNC-1.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/dsoyet/mcplink/releases/download/v0.1.0/mcplink-0.1.0-windows-amd64.zip",
+            "hash": "22fadda548a47c6bf748ec0097e61b79997435fb40786462f409ea5fdf575754"
+        }
+    },
+    "persist": "config",
+    "bin": "mcplink.exe",
+    "shortcuts": [
+        [
+            "mcplink.exe",
+            "MCPLink"
+        ]
+    ],
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall') {",
+        "    $runKey = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
+        "    $value = Get-ItemPropertyValue -LiteralPath $runKey -Name 'mcplink' -ErrorAction SilentlyContinue",
+        "    $installed = Join-Path $dir 'mcplink.exe'",
+        "    $current = Join-Path (Split-Path -Parent $dir) 'current\\mcplink.exe'",
+        "    $owned = @(('\"{0}\" --startup' -f $installed), ('\"{0}\" --startup' -f $current))",
+        "    if ($value -and $owned -contains $value) { Remove-ItemProperty -LiteralPath $runKey -Name 'mcplink' -ErrorAction Stop }",
+        "}"
+    ]
+}
