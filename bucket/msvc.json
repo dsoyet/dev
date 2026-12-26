@@ -1,17 +1,20 @@
 {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Portable MSVC toolchain manager (on-demand via uvx)",
-    "homepage": "https://github.com/tgbender/portablemsvc",
+    "homepage": "https://github.com/dsoyet/portablemsvc",
     "license": "MIT",
     "##": "Scoop requires a non-empty URL for architecture detection; only the upstream license is downloaded.",
-    "depends": "main/uv",
-    "url": "https://raw.githubusercontent.com/tgbender/portablemsvc/92554c094a1d00abef1cfb610877edcb1eb325f3/LICENSE",
+    "depends": [
+        "main/uv",
+        "main/git"
+    ],
+    "url": "https://raw.githubusercontent.com/dsoyet/portablemsvc/9b07cff2096f334dbc09923cca4b83d2b39dafdc/LICENSE",
     "hash": "021bc7b3f38e2b3885e4356b978c1412d936fcd6b1151b1895c689d7d0f2c06a",
     "bin": [
         [
             "uvx.exe",
             "msvc",
-            "portablemsvc"
+            "--from git+https://github.com/dsoyet/portablemsvc.git@9b07cff2096f334dbc09923cca4b83d2b39dafdc portablemsvc"
         ]
     ],
     "env_set": {
