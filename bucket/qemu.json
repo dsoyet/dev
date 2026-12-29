@@ -1,0 +1,32 @@
+{
+    "version": "11.2.0.1",
+    "description": "Custom Windows x86_64 QEMU with WHPX, native Win32 Vulkan display, VirGL and Venus.",
+    "homepage": "https://github.com/dsoyet/winq-emu-qemu/tree/win32-vulkan-display/contrib/win32-vulkan",
+    "license": "GPL-2.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/dsoyet/winq-emu-qemu/releases/download/v11.2.0-win32-vulkan.1/qemu-11.2.0.1-windows-x86_64.zip",
+            "hash": "ccce4a53b12d473ba73c044beb3790a303c212666fcb8b8e74ee427e3d967a8c"
+        }
+    },
+    "env_add_path": ".",
+    "notes": [
+        "Custom x86_64 WHPX-only build. Requires Windows Hypervisor Platform and Media Foundation.",
+        "Interactive graphics require Vulkan and OpenGL. Replace SDL/GTK options with -display win32-vulkan or use -display none / -nographic.",
+        "Includes qemu-system-x86_64, qemu-img and qemu-io only. No other targets, TCG, SDL, GTK, VNC, curses, D-Bus display, plugins, qemu-ga, qemu-nbd, qemu-edid or storage daemon."
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/dsoyet/winq-emu-qemu/releases/latest",
+        "regex": "/releases/download/v[0-9.]+-win32-vulkan[.][0-9]+/qemu-([0-9]+[.][0-9]+[.][0-9]+[.][0-9]+)-windows-x86_64[.]zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/dsoyet/winq-emu-qemu/releases/download/v$majorVersion.$minorVersion.$patchVersion-win32-vulkan.$buildVersion/qemu-$version-windows-x86_64.zip"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
