@@ -1,0 +1,60 @@
+{
+    "version": "12.2.0.23196-pinned.4",
+    "description": "Unofficial pinned WPS International x86 local editors with startup checks. Tested on Windows 11 x64 (WOW64). Requires permission for local component selection and interface changes.",
+    "homepage": "https://github.com/dsoyet/wps",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.wps.com/eula/"
+    },
+    "depends": "7zip",
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/dsoyet/wps/releases/download/v12.2.0.23196-pinned.4/wps-tools-12.2.0.23196-pinned.4.zip",
+                "https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/12.2.0.23196/500.1001/WPSOffice_23196.exe"
+            ],
+            "hash": [
+                "49c5eb7c246b8388e2bcebe84815ad283ba1d21aa62d42dcc0cf237e3cc5e029",
+                "12417429e8a02e43cb089ab4a2cb449a9f15ad428af69f1f2f5277571046ddbd"
+            ]
+        }
+    },
+    "installer": {
+        "script": [
+            "if ($global -or ![Environment]::Is64BitProcess) { throw 'Use a current-user install in 64-bit PowerShell.' }",
+            "$package = Join-Path $dir 'WPSOffice_23196.exe'",
+            "& \"$dir\\expand-suite.ps1\" -Installer $package -Manifest \"$dir\\Guard\\23196.tsv\" -Suite \"$dir\\Suite\" -SevenZip (Get-HelperPath -Helper 7zip)",
+            "Remove-Item -LiteralPath $package -Force"
+        ]
+    },
+    "bin": [
+        "wps.cmd",
+        "et.cmd",
+        "wpp.cmd"
+    ],
+    "shortcuts": [
+        [
+            "wps.cmd",
+            "WPS Writer",
+            "",
+            "Suite\\office6\\wps.exe"
+        ],
+        [
+            "et.cmd",
+            "WPS Spreadsheet",
+            "",
+            "Suite\\office6\\et.exe"
+        ],
+        [
+            "wpp.cmd",
+            "WPS Presentation",
+            "",
+            "Suite\\office6\\wpp.exe"
+        ]
+    ],
+    "notes": [
+        "Use wps, et or wpp with an optional quoted local document. Complete the vendor prompts on first use.",
+        "Requires an isolated user profile without a WPS installation. Launch checks do not prevent runtime changes or network requests.",
+        "Fixed release without automatic updates. Uninstall preserves HKCU and AppData. See USAGE.txt for recovery."
+    ]
+}
