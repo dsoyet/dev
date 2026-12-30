@@ -1,6 +1,6 @@
 {
-    "version": "12.2.0.23196-pinned.4",
-    "description": "Unofficial pinned WPS International x86 local editors with startup checks. Tested on Windows 11 x64 (WOW64). Requires permission for local component selection and interface changes.",
+    "version": "12.2.0.23196-pinned.5",
+    "description": "Unofficial pinned WPS International x86 local editors with native system theme and startup checks. Tested on Windows 11 x64 (WOW64). Requires permission for local component selection and interface changes.",
     "homepage": "https://github.com/dsoyet/wps",
     "license": {
         "identifier": "Proprietary",
@@ -10,11 +10,11 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/dsoyet/wps/releases/download/v12.2.0.23196-pinned.4/wps-tools-12.2.0.23196-pinned.4.zip",
+                "https://github.com/dsoyet/wps/releases/download/v12.2.0.23196-pinned.5/wps-tools-12.2.0.23196-pinned.5.zip",
                 "https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/12.2.0.23196/500.1001/WPSOffice_23196.exe"
             ],
             "hash": [
-                "49c5eb7c246b8388e2bcebe84815ad283ba1d21aa62d42dcc0cf237e3cc5e029",
+                "398436e36cecbb5d2174383cac5f994bd0635ca1c17f429a99a8951a3c2e77e3",
                 "12417429e8a02e43cb089ab4a2cb449a9f15ad428af69f1f2f5277571046ddbd"
             ]
         }
@@ -54,6 +54,7 @@
         ]
     ],
     "notes": [
+        "Follows the Windows app color mode by default. Restart all editors if a change is delayed.",
         "Use wps, et or wpp with an optional quoted local document. Complete the vendor prompts on first use.",
         "Global installation is supported by the manifest; run the editors as a normal, non-elevated user. Settings remain per-user. Global install ACLs depend on the Scoop root.",
         "Requires an isolated user profile without a WPS installation. Launch checks do not prevent runtime changes or network requests.",
