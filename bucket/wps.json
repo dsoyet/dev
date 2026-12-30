@@ -21,9 +21,10 @@
     },
     "installer": {
         "script": [
-            "if ($global -or ![Environment]::Is64BitProcess) { throw 'Use a current-user install in 64-bit PowerShell.' }",
+            "if (![Environment]::Is64BitProcess) { throw 'Use 64-bit PowerShell.' }",
             "$package = Join-Path $dir 'WPSOffice_23196.exe'",
             "& \"$dir\\expand-suite.ps1\" -Installer $package -Manifest \"$dir\\Guard\\23196.tsv\" -Suite \"$dir\\Suite\" -SevenZip (Get-HelperPath -Helper 7zip)",
+            "if ($global) { $null = [IO.Directory]::CreateDirectory((Join-Path $dir 'Suite\\office6\\startup')) }",
             "Remove-Item -LiteralPath $package -Force"
         ]
     },
@@ -54,6 +55,7 @@
     ],
     "notes": [
         "Use wps, et or wpp with an optional quoted local document. Complete the vendor prompts on first use.",
+        "Global installation is supported by the manifest; run the editors as a normal, non-elevated user. Settings remain per-user. Global install ACLs depend on the Scoop root.",
         "Requires an isolated user profile without a WPS installation. Launch checks do not prevent runtime changes or network requests.",
         "Fixed release without automatic updates. Uninstall preserves HKCU and AppData. See USAGE.txt for recovery."
     ]
