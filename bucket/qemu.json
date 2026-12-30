@@ -1,12 +1,12 @@
 {
-    "version": "11.2.0.3",
+    "version": "11.2.0.4",
     "description": "Custom Windows x86_64 QEMU with WHPX, native Win32 Vulkan display, VirGL, Venus and libusb passthrough.",
     "homepage": "https://github.com/dsoyet/winq-emu-qemu/tree/win32-vulkan-display/contrib/win32-vulkan",
     "license": "GPL-2.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dsoyet/winq-emu-qemu/releases/download/v11.2.0-win32-vulkan.3/qemu-11.2.0.3-windows-x86_64.zip",
-            "hash": "dd0ee0dfd8ed6c7b145ce0d6b547a334ab7f74856d7212bcaca2597c00f1b2b9"
+            "url": "https://github.com/dsoyet/winq-emu-qemu/releases/download/v11.2.0-win32-vulkan.4/qemu-11.2.0.4-windows-x86_64.zip",
+            "hash": "c300dbbed21f99106c3cb7fa655b91e0720d2e49613a1d3b306d73633ef427d0"
         }
     },
     "env_add_path": ".",
