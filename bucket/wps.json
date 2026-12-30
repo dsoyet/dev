@@ -6,27 +6,11 @@
         "identifier": "Proprietary",
         "url": "https://www.wps.com/eula/"
     },
-    "depends": "7zip",
     "architecture": {
         "64bit": {
-            "url": [
-                "https://github.com/dsoyet/wps/releases/download/v12.2.0.23196-pinned.5/wps-tools-12.2.0.23196-pinned.5.zip",
-                "https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/12.2.0.23196/500.1001/WPSOffice_23196.exe"
-            ],
-            "hash": [
-                "398436e36cecbb5d2174383cac5f994bd0635ca1c17f429a99a8951a3c2e77e3",
-                "12417429e8a02e43cb089ab4a2cb449a9f15ad428af69f1f2f5277571046ddbd"
-            ]
+            "url": "https://github.com/dsoyet/wps/releases/download/v12.2.0.23196-pinned.5/wps-12.2.0.23196-pinned.5.zip",
+            "hash": "7a353a1c14524e11a48ea2ad16da126fd73d438af3369d6d6f0a86f7a84ece91"
         }
-    },
-    "installer": {
-        "script": [
-            "if (![Environment]::Is64BitProcess) { throw 'Use 64-bit PowerShell.' }",
-            "$package = Join-Path $dir 'WPSOffice_23196.exe'",
-            "& \"$dir\\expand-suite.ps1\" -Installer $package -Manifest \"$dir\\Guard\\23196.tsv\" -Suite \"$dir\\Suite\" -SevenZip (Get-HelperPath -Helper 7zip)",
-            "if ($global) { $null = [IO.Directory]::CreateDirectory((Join-Path $dir 'Suite\\office6\\startup')) }",
-            "Remove-Item -LiteralPath $package -Force"
-        ]
     },
     "bin": [
         "wps.cmd",
