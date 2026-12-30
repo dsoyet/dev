@@ -1,19 +1,19 @@
 {
-    "version": "11.2.0.2",
+    "version": "11.2.0.3",
     "description": "Custom Windows x86_64 QEMU with WHPX, native Win32 Vulkan display, VirGL, Venus and libusb passthrough.",
     "homepage": "https://github.com/dsoyet/winq-emu-qemu/tree/win32-vulkan-display/contrib/win32-vulkan",
     "license": "GPL-2.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dsoyet/winq-emu-qemu/releases/download/v11.2.0-win32-vulkan.2/qemu-11.2.0.2-windows-x86_64.zip",
-            "hash": "a1e66984739302916641cc07b67e772fde4adb9a4d21e8750ffa73ee91bb51e7"
+            "url": "https://github.com/dsoyet/winq-emu-qemu/releases/download/v11.2.0-win32-vulkan.3/qemu-11.2.0.3-windows-x86_64.zip",
+            "hash": "dd0ee0dfd8ed6c7b145ce0d6b547a334ab7f74856d7212bcaca2597c00f1b2b9"
         }
     },
     "env_add_path": ".",
     "notes": [
         "Custom x86_64 WHPX-only build. Requires Windows Hypervisor Platform and Media Foundation. USB passthrough requires a compatible host driver. No drivers are installed.",
         "Interactive graphics require Vulkan and OpenGL. Replace SDL/GTK options with -display win32-vulkan or use -display none / -nographic.",
-        "Includes qemu-system-x86_64, qemu-img and qemu-io only. No other targets, TCG, SDL, GTK, VNC, curses, D-Bus display, plugins, qemu-ga, qemu-nbd, qemu-edid or storage daemon."
+        "Repeated hostfwd rules in [netdev] all apply. Review bindings before starting a VM. Includes qemu-system-x86_64, qemu-img and qemu-io only. No other targets, TCG, SDL, GTK, VNC, curses, D-Bus display, plugins, qemu-ga, qemu-nbd, qemu-edid or storage daemon."
     ],
     "checkver": {
         "url": "https://api.github.com/repos/dsoyet/winq-emu-qemu/releases/latest",
