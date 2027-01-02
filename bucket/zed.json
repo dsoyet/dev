@@ -1,0 +1,23 @@
+{
+  "version": "1.33.0-dwm.1",
+  "description": "Zed code editor (Windows display-off DWM power regression development candidate)",
+  "homepage": "https://github.com/dsoyet/zed",
+  "license": "AGPL-3.0-or-later, Apache-2.0, GPL-3.0-or-later",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/dsoyet/zed/releases/download/v1.33.0-dwm.1/zed-1.33.0-dwm.1-windows-x86_64.zip",
+      "hash": "5e1b2e195c79b8d07b3708a215285f80ad981e3c974c8d8834b8099c99a2310a"
+    }
+  },
+  "bin": "bin\\zed.exe",
+  "shortcuts": [
+    [
+      "Zed.exe",
+      "Zed"
+    ]
+  ],
+  "notes": [
+    "Unsigned development candidate; full hot display-on-to-off regression acceptance remains pending.",
+    "Built-in auto-update is disabled; update through Scoop. Close/uninstall other Zed installations before using this package with the normal Zed user data."
+  ]
+}
